@@ -1,25 +1,16 @@
-# My Portfolio Website - Overview 🚀
+# Ajit Kolhatkar — AI Engineer Portfolio 🚀
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+Personal portfolio website for **Ajit Kolhatkar** — AI Engineer specializing in LLMs, RAG systems, and multi-agent AI applications.
 
 ---
 
-## ⚠️ Usage Notice
+## 🔗 Links & Profiles
 
-This project is shared for learning purposes only.
-
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
-
-If you use parts of the code, you must provide proper credit linking back to the original repository.
-
-Build your own version — don’t just copy.
-
-— Moncy Yohannan
+- **GitHub:** [github.com/Ajit0-Dev](https://github.com/Ajit0-Dev)
+- **LinkedIn:** [linkedin.com/in/ajit-kolhatkar-34501635a](https://www.linkedin.com/in/ajit-kolhatkar-34501635a/)
+- **Email:** [ajitkolhatkar8999@gmail.com](mailto:ajitkolhatkar8999@gmail.com)
+- **Phone:** +91-7517321511
+- **Location:** Pune, Maharashtra, India
 
 ---
 

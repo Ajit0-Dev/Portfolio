@@ -2,70 +2,73 @@
   display: flex;
   align-items: center;
   justify-content: left;
-  place-items: center;
   position: relative;
-  opacity: 1;
   height: auto;
   width: var(--cWidth);
   margin: auto;
+  padding: 120px 0;
+  border-bottom: 1px solid var(--lineColor);
 }
 .about-me {
-  padding: 50px 0px;
-  padding-bottom: 0;
-  width: 500px;
-  max-width: calc(100% - 15px);
+  width: 100%;
+  max-width: 980px;
 }
-.about-me h3 {
-  font-size: 25px;
-  text-transform: uppercase;
-  letter-spacing: 7px;
-  font-weight: 400;
-  color: var(--accentColor);
+.about-heading {
+  font-size: clamp(32px, 4.5vw, 64px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--textColor);
+  margin-bottom: 32px;
+  max-width: 900px;
 }
-
 .about-me p {
-  font-size: 33px;
-  font-weight: 600;
-  line-height: 36px;
-  letter-spacing: 1px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  color: var(--mutedColor);
+  max-width: 760px;
 }
-
-@media only screen and (min-width: 600px) {
-  .about-section {
-    justify-content: center;
-  }
+.about-stats {
+  display: flex;
+  gap: 56px;
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--lineColor);
+  flex-wrap: wrap;
 }
-@media only screen and (min-width: 768px) {
-  .about-me {
-    width: 500px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
-  }
-  .about-section {
-    opacity: 1;
-  }
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 120px;
+}
+.about-stat-num {
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--accentColor);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.about-stat-label {
+  font-size: 13px;
+  color: var(--subtleColor);
+  letter-spacing: 0.02em;
 }
 @media only screen and (min-width: 1025px) {
   .about-section {
-    width: var(--cWidth);
-    justify-content: right;
-    max-width: 1920px;
-    height: var(--vh);
-    padding: 0px;
-    opacity: 1;
+    min-height: var(--vh);
+    padding: 140px 0;
   }
   .about-me {
-    padding: 0px;
-    width: 50%;
+    max-width: 56%;
   }
   .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+    font-size: 20px;
   }
 }
-@media only screen and (min-width: 1950px) {
-  .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
-  }
+@media only screen and (max-width: 600px) {
+  .about-stats { gap: 32px; }
+  .about-section { padding: 80px 0; }
 }

@@ -1,37 +1,31 @@
 import { useEffect, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
-
 import Marquee from "react-fast-marquee";
 
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
   const [loaded, setLoaded] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
-    }, 600);
-  }
-
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
+    if (percent >= 100 && !loaded) {
+      const t1 = setTimeout(() => {
+        setLoaded(true);
+        const t2 = setTimeout(() => {
+          setClicked(true);
+          import("./utils/initialFX").then((module) => {
+            if (module.initialFX) {
+              module.initialFX();
+            }
+            setIsLoading(false);
+          });
         }, 900);
-      }
-    });
-  }, [isLoaded]);
+        return () => clearTimeout(t2);
+      }, 500);
+      return () => clearTimeout(t1);
+    }
+  }, [percent, loaded, setIsLoading]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
     const { currentTarget: target } = e;
@@ -46,24 +40,14 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          Logo
+          Ajit Kolhatkar
         </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
-          <div className="loaderGame-container">
-            <div className="loaderGame-in">
-              {[...Array(27)].map((_, index) => (
-                <div className="loaderGame-line" key={index}></div>
-              ))}
-            </div>
-            <div className="loaderGame-ball"></div>
-          </div>
-        </div>
       </div>
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
+            <span>AI Engineer</span> <span>RAG Systems</span>
+            <span>Agentic Workflows</span> <span>LLM Applications</span>
           </Marquee>
         </div>
         <div
@@ -95,14 +79,14 @@ export default Loading;
 export const setProgress = (setLoading: (value: number) => void) => {
   let percent: number = 0;
 
-  let interval = setInterval(() => {
+  let interval = window.setInterval(() => {
     if (percent <= 50) {
-      let rand = Math.round(Math.random() * 5);
+      const rand = Math.round(Math.random() * 5);
       percent = percent + rand;
       setLoading(percent);
     } else {
       clearInterval(interval);
-      interval = setInterval(() => {
+      interval = window.setInterval(() => {
         percent = percent + Math.round(Math.random());
         setLoading(percent);
         if (percent > 91) {
@@ -112,6 +96,10 @@ export const setProgress = (setLoading: (value: number) => void) => {
     }
   }, 100);
 
+  function stop() {
+    clearInterval(interval);
+  }
+
   function clear() {
     clearInterval(interval);
     setLoading(100);
@@ -120,7 +108,7 @@ export const setProgress = (setLoading: (value: number) => void) => {
   function loaded() {
     return new Promise<number>((resolve) => {
       clearInterval(interval);
-      interval = setInterval(() => {
+      interval = window.setInterval(() => {
         if (percent < 100) {
           percent++;
           setLoading(percent);
@@ -131,5 +119,5 @@ export const setProgress = (setLoading: (value: number) => void) => {
       }, 2);
     });
   }
-  return { loaded, percent, clear };
+  return { loaded, percent, clear, stop };
 };

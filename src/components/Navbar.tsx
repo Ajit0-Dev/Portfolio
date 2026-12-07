@@ -1,20 +1,24 @@
 import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FiMoon, FiSun } from "react-icons/fi";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
+import { useTheme } from "../context/ThemeProvider";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
+  const { theme, toggleTheme } = useTheme();
+
   useEffect(() => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
+      smooth: 1.4,
+      speed: 1.4,
       effects: true,
       autoResize: true,
       ignoreMobileResize: true,
@@ -23,34 +27,49 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
+    const links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
+      const element = elem as HTMLAnchorElement;
       element.addEventListener("click", (e) => {
         if (window.innerWidth > 1024) {
           e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
+          const current = e.currentTarget as HTMLAnchorElement;
+          const section = current.getAttribute("data-href");
           smoother.scrollTo(section, true, "top top");
         }
       });
     });
-    window.addEventListener("resize", () => {
+    const onResize = () => {
       ScrollSmoother.refresh(true);
-    });
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
+
   return (
     <>
       <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+        <a
+          href="/#"
+          className="navbar-title"
+          data-cursor="disable"
+          onClick={(e) => {
+            if (window.innerWidth > 1024 && smoother) {
+              e.preventDefault();
+              smoother.scrollTo(0, true);
+            }
+          }}
+        >
+          Ajit Kolhatkar
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:ajitkolhatkar8999@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          ajitkolhatkar8999@gmail.com
         </a>
         <ul>
           <li>
@@ -68,11 +87,23 @@ const Navbar = () => {
               <HoverLinks text="CONTACT" />
             </a>
           </li>
+          <li className="theme-toggle-item">
+            <button
+              type="button"
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              data-cursor="disable"
+              aria-label={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              aria-pressed={theme === "light"}
+            >
+              {theme === "dark" ? <FiSun /> : <FiMoon />}
+              <span>{theme === "dark" ? "LIGHT" : "DARK"}</span>
+            </button>
+          </li>
         </ul>
       </div>
-
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
       <div className="nav-fade"></div>
     </>
   );
